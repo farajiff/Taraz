@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card p-4 rounded-4 shadow-sm">
+
+        <h4 class="fw-bold mb-3">مدیریت غذا</h4>
+
+        <p>نام غذا: {{ food.food_name }}</p>
+
+        <p>
+            مقدار: {{ food.amount }}
+            {{ food.get_food_unit_display }}
+        </p>
+
+        <div class="d-flex gap-3 mt-3">
+
+            <a href="{% url 'edit_food'  food.id %}" class="btn btn-success">
+                <i class="bi bi-pencil"></i>
+                ویرایش
+            </a>
+            <form method="post" action="{% url 'delete_food' food.id %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i>
+                 حذف
+                </button>
+            </form>
+    </div>
+
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary mt-3">
+            بازگشت به داشبورد
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

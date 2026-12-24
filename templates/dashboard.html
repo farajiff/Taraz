@@ -1,0 +1,438 @@
+
+{% extends 'base.html' %}
+
+{% block title %}داشبورد | تراز{% endblock %}
+
+{% block content %}
+
+
+<div class="row g-3">
+
+    <!-- کالری -->
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card p-3 text-center rounded-4 shadow-sm bg-light">
+            <div class="d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-sina-weibo fs-3"></i>
+                <h5 class="fw-bold mb-0">کالری</h5>
+            </div>
+            <h3 class="text-success fw-bold">{{ today_total_calories }}</h3>
+            <p class="mb-0">از {{ daily_calories_target }} کیلوکالری</p>
+            <p class="text-secondary mb-0">باقی‌مانده {{ remaining_calories }} کیلوکالری</p>
+
+            <div class="progress mt-3">
+                <div class="progress-bar
+                    {% if calories_percent > 100 %}
+                        bg-danger
+                    {% else %}
+                        bg-success
+                    {% endif %}"
+                     style="width: {{ calories_percent|default:0 }}%; max-width: 100%;">
+                </div>
+            </div>
+            <p class="mb-0 mt-1">٪{{ calories_percent_fa }} مصرف</p>
+        </div>
+    </div>
+
+    <!-- پروتئین -->
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card p-3 text-center rounded-4 shadow-sm bg-light">
+            <div class="d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-p-square fs-3"></i>
+                <h5 class="fw-bold mb-0">پروتئین</h5>
+            </div>
+            <h3 class="text-success fw-bold">{{ today_total_protein }}</h3>
+            <p class="mb-0">از {{ daily_protein_target }} گرم</p>
+            <p class="text-secondary mb-0">باقی‌مانده {{ remaining_protein }} گرم</p>
+
+            <div class="progress mt-3">
+                <div class="progress-bar
+                    {% if protein_percent > 100 %}
+                        bg-danger
+                    {% else %}
+                        bg-success
+                    {% endif %}"
+                     style="width: {{ protein_percent|default:0 }}%; max-width: 100%;">
+                </div>
+            </div>
+            <p class="mb-0 mt-1">٪{{ protein_percent_fa }} مصرف</p>
+        </div>
+    </div>
+
+    <!-- کربوهیدرات -->
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card p-3 text-center rounded-4 shadow-sm bg-light ">
+            <div class="d-flex align-items-center justify-content-center gap-2"
+                style="height: 43px; padding-bottom: 8px;">
+                <i class="fa-solid fa-wheat-awn fs-3"></i>
+                <h5 class="fw-bold mb-0">کربوهیدرات</h5>
+             </div>
+            <h3 class="text-success fw-bold">{{ today_total_carbs }}</h3>
+            <p class="mb-0">از {{ daily_carbs_target }} گرم</p>
+            <p class="text-secondary mb-0">باقی‌مانده {{ remaining_carbs }} گرم</p>
+
+            <div class="progress mt-3">
+                <div class="progress-bar
+                    {% if carbs_percent > 100 %}
+                        bg-danger
+                    {% else %}
+                        bg-success
+                    {% endif %}"
+                     style="width: {{ carbs_percent|default:0 }}%; max-width: 100%;">
+                </div>
+            </div>
+            <p class="mb-0 mt-1">٪{{ carbs_percent_fa }} مصرف</p>
+        </div>
+    </div>
+
+    <!-- چربی -->
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card p-3 text-center rounded-4 shadow-sm bg-light">
+            <div class="d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-droplet fs-3"></i>
+                <h5 class="fw-bold mb-0">چربی</h5>
+            </div>
+            <h3 class="text-success fw-bold">{{ today_total_fat }}</h3>
+            <p class="mb-0">از {{ daily_fat_target }} گرم</p>
+            <p class="text-secondary mb-0">باقی‌مانده {{ remaining_fat }} گرم</p>
+
+            <div class="progress mt-3">
+                <div class="progress-bar
+                    {% if fat_percent > 100 %}
+                        bg-danger
+                    {% else %}
+                        bg-success
+                    {% endif %}"
+                     style="width: {{ fat_percent|default:0 }}%; max-width: 100%;">
+                </div>
+            </div>
+            <p class="mb-0 mt-1">٪{{ fat_percent_fa }} مصرف</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- کارت صبحانه -->
+<div class="card mt-4 p-3 rounded-4 shadow-sm">
+
+    <div class="d-flex  align-items-center">
+
+         <h5 class="fw-bold mb-0 meal-title-right">
+            <i class="bi bi-sunrise text-warning"></i>
+            صبحانه
+         </h5>
+         <div class="d-flex align-items-center gap-3
+               rounded-4 px-4 py-2 " style="background-color: #F0F6EC; margin-right:40px; width: 400px;">
+
+            <span class="fw-bold" >
+                   مجموع کالری: {{ breakfast_totals_nutrition.0 }}
+            </span>
+
+            <span class="border-start border-success "
+                style="height: 25px;">
+            </span>
+
+            <span class="fw-bold" >
+                مجموع پروتئین: {{ breakfast_totals_nutrition.1 }}  گرم
+            </span>
+
+         </div>
+                <div class="d-flex align-items-center gap-3
+               rounded-4 px-3 py-2 " style="background-color: #F0F6EC; margin-right:40px;">
+
+            <span class="fw-bold">
+                   مجموع کربوهیدرات: {{breakfast_totals_nutrition.2  }}
+            </span>
+
+            <span class="border-start border-success"
+                style="height: 25px;">
+            </span>
+
+            <span class="fw-bold">
+                مجموع چربی: {{ breakfast_totals_nutrition.3 }} گرم
+            </span>
+
+         </div>
+            <a href="{% url 'add_food' 'breakfast' %}"
+                 class="btn btn-success btn-sm ms-auto">
+                    <i class="bi bi-plus-lg"></i>                 افزودن غذا
+            </a>
+         </div>
+    {% for food in today_breakfast_records %}
+
+     <div class="row align-items-center border-bottom border-top py-2 mt-2 rounded-2"
+         style="background-color: #F0F6EC;">
+        <div class="col"> {{ food.food_name }} </div>
+
+        <div class="col"> مقدار:{{ food.amount }} {{ food.get_food_unit_display }} </div>
+
+        <div class="col"> {{ food.calories }} کالری </div>
+
+        <div class="col"> {{ food.protein }} گرم پروتئین </div>
+
+        <div class="col"> {{ food.carbs }} گرم کربوهیدرات </div>
+
+        <div class="col"> {{ food.fat }} گرم چربی </div>
+
+        <div class="col text-end">
+            <a href="{% url 'manage_food' food.id %}"
+                 class="btn btn-outline-success btn-sm">
+                    مدیریت
+            </a>
+        </div>
+    </div>
+
+{% empty %}
+
+    <p class="text-secondary mt-3 mb-0">هنوز غذایی ثبت نشده است.</p>
+
+{% endfor %}
+</div>
+<!-- کارت ناهار -->
+<hr class="my-3">
+<div class="card mt-4 p-3 rounded-4 shadow-sm">
+
+    <div class="d-flex  align-items-center">
+
+         <h5 class="fw-bold mb-0 meal-title-right">
+            <i class="bi bi-sun text-warning"></i>
+            ناهار
+         </h5>
+         <div class="d-flex align-items-center gap-3
+               rounded-4 px-4 py-2 " style="background-color: #F0F6EC; margin-right:40px; width: 400px;">
+
+            <span class="fw-bold" >
+                   مجموع کالری: {{ lunch_totals_nutrition.0 }}
+            </span>
+
+            <span class="border-start border-success "
+                style="height: 25px;">
+            </span>
+
+            <span class="fw-bold" >
+                مجموع پروتئین: {{ lunch_totals_nutrition.1 }}  گرم
+            </span>
+
+         </div>
+                <div class="d-flex align-items-center gap-3
+               rounded-4 px-3 py-2 " style="background-color: #F0F6EC; margin-right:40px;">
+
+            <span class="fw-bold">
+                   مجموع کربوهیدرات: {{lunch_totals_nutrition.2  }}
+            </span>
+
+            <span class="border-start border-success"
+                style="height: 25px;">
+            </span>
+
+            <span class="fw-bold">
+                مجموع چربی: {{ lunch_totals_nutrition.3 }} گرم
+            </span>
+
+         </div>
+
+               <a href="{% url 'add_food' 'lunch'%}" class="btn btn-success btn-sm ms-auto">
+                  <i class="bi bi-plus-lg"></i>
+                      افزودن غذا
+                </a>
+    </div>
+    {% for food in today_lunch_records %}
+
+    <div class="row align-items-center border-bottom border-top py-2 mt-2 rounded-2"
+         style="background-color: #F0F6EC;">
+
+        <div class="col"> {{ food.food_name }} </div>
+
+        <div class="col"> مقدار:{{ food.amount }} {{ food.get_food_unit_display }} </div>
+
+        <div class="col"> {{ food.calories }} کالری </div>
+
+        <div class="col"> {{ food.protein }} گرم پروتئین </div>
+
+        <div class="col"> {{ food.carbs }} گرم کربوهیدرات </div>
+
+        <div class="col"> {{ food.fat }} گرم چربی </div>
+
+        <div class="col text-end">
+            <a href="{% url 'manage_food' food.id %}"
+                 class="btn btn-outline-success btn-sm">
+                    مدیریت
+            </a>
+        </div>
+
+
+    </div>
+
+    {% empty %}
+
+        <p class="text-secondary mt-3 mb-0">هنوز غذایی ثبت نشده است.</p>
+
+    {% endfor %}
+
+</div>
+<!-- کارت شام -->
+<hr class="my-3">
+<div class="card mt-4 p-3 rounded-4 shadow-sm">
+
+    <div class="d-flex  align-items-center">
+
+         <h5 class="fw-bold mb-0 meal-title-right">
+            <i class="bi bi-moon-stars text-warning"></i>
+            شام
+         </h5>
+         <div class="d-flex align-items-center gap-3
+               rounded-4 px-4 py-2 " style="background-color: #F0F6EC; margin-right:40px; width: 400px;">
+
+            <span class="fw-bold" >
+                   مجموع کالری: {{ dinner_totals_nutrition.0 }}
+            </span>
+
+            <span class="border-start border-success "
+                style="height: 25px;">
+            </span>
+
+            <span class="fw-bold" >
+                مجموع پروتئین: {{ dinner_totals_nutrition.1 }}  گرم
+            </span>
+
+         </div>
+                <div class="d-flex align-items-center gap-3
+               rounded-4 px-3 py-2 " style="background-color: #F0F6EC; margin-right:40px;">
+
+            <span class="fw-bold">
+                   مجموع کربوهیدرات: {{dinner_totals_nutrition.2  }}
+            </span>
+
+            <span class="border-start border-success"
+                style="height: 25px;">
+            </span>
+
+            <span class="fw-bold">
+                مجموع چربی: {{ dinner_totals_nutrition.3 }} گرم
+            </span>
+
+         </div>
+
+            <a href="{% url 'add_food' 'dinner'%}" class="btn btn-success btn-sm ms-auto">
+               <i class="bi bi-plus-lg"></i>
+                  افزودن غذا
+            </a>
+    </div>
+   {% for food in today_dinner_records %}
+
+    <div class="row align-items-center border-bottom border-top py-2 mt-2 rounded-2"
+         style="background-color: #F0F6EC;">
+
+        <div class="col"> {{ food.food_name }} </div>
+
+        <div class="col"> مقدار:{{ food.amount }} {{ food.get_food_unit_display }} </div>
+
+        <div class="col"> {{ food.calories }} کالری </div>
+
+        <div class="col"> {{ food.protein }} گرم پروتئین </div>
+
+        <div class="col"> {{ food.carbs }} گرم کربوهیدرات </div>
+
+        <div class="col"> {{ food.fat }} گرم چربی </div>
+
+        <div class="col text-end">
+            <a href="{% url 'manage_food' food.id %}"
+                 class="btn btn-outline-success btn-sm">
+                    مدیریت
+            </a>
+        </div>
+
+    </div>
+
+    {% empty %}
+
+        <p class="text-secondary mt-3 mb-0">هنوز غذایی ثبت نشده است.</p>
+
+    {% endfor %}
+
+</div>
+<!-- کارت میان وعده -->
+<hr class="my-3">
+<div class="card mt-4 p-3 rounded-4 shadow-sm">
+
+    <div class="d-flex  align-items-center">
+
+         <h5 class="fw-bold mb-0 meal-title-right">
+            <i class="bi bi-cup-hot text-warning"></i>
+            میان وعده
+         </h5>
+         <div class="d-flex align-items-center gap-3
+               rounded-4 px-4 py-2 " style="background-color: #F0F6EC; margin-right:40px; width: 400px;">
+
+            <span class="fw-bold" >
+                   مجموع کالری: {{ snack_totals_nutrition.0 }}
+            </span>
+
+            <span class="border-start border-success "
+                style="height: 25px;">
+            </span>
+
+            <span class="fw-bold" >
+                مجموع پروتئین: {{ snack_totals_nutrition.1 }}  گرم
+            </span>
+
+         </div>
+                <div class="d-flex align-items-center gap-3
+               rounded-4 px-3 py-2 " style="background-color: #F0F6EC; margin-right:40px;">
+
+            <span class="fw-bold">
+                   مجموع کربوهیدرات: {{snack_totals_nutrition.2  }}
+            </span>
+
+            <span class="border-start border-success"
+                style="height: 25px;">
+            </span>
+
+            <span class="fw-bold">
+                مجموع چربی: {{ snack_totals_nutrition.3 }} گرم
+            </span>
+
+         </div>
+
+            <a href="{% url 'add_food' 'snack' %}" class="btn btn-success btn-sm ms-auto">
+               <i class="bi bi-plus-lg"></i>
+                  افزودن غذا
+            </a>
+         </div>
+   {% for food in today_snack_records %}
+
+    <div class="row align-items-center border-bottom border-top py-2 mt-2 rounded-2"
+         style="background-color: #F0F6EC;">
+
+        <div class="col"> {{ food.food_name }} </div>
+
+        <div class="col"> مقدار:{{ food.amount }} {{ food.get_food_unit_display }} </div>
+
+        <div class="col"> {{ food.calories }} کالری </div>
+
+        <div class="col"> {{ food.protein }} گرم پروتئین </div>
+
+        <div class="col"> {{ food.carbs }} گرم کربوهیدرات </div>
+
+        <div class="col"> {{ food.fat }} گرم چربی </div>
+
+        <div class="col text-end">
+            <a href="{% url 'manage_food' food.id %}"
+                 class="btn btn-outline-success btn-sm">
+                    مدیریت
+            </a>
+        </div>
+
+
+    </div>
+
+    {% empty %}
+
+        <p class="text-secondary mt-3 mb-0">هنوز غذایی ثبت نشده است.</p>
+
+    {% endfor %}
+
+</div>
+
+
+
+{% endblock %}

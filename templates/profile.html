@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}تکمیل پروفایل | تراز{% endblock %}
+
+{% block content %}
+<form action="" method="post" novalidate>
+    {% csrf_token %}
+
+<div class="card shadow-sm rounded-4 p-4 mx-auto"
+     style="max-width: 600px;">
+
+    <h4 class="fw-bold text-success text-center mb-4">
+        تکمیل اطلاعات پروفایل
+
+    </h4>
+
+    <div class="row mb-4">
+        <div class="col-6">
+            <div class="mb-3">
+                <label for="first_name" class="form-label fw-bold">
+                    <i class="bi bi-person text-success"></i>
+                    نام
+                </label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+           </div>
+        </div>
+        <div class="col-6">
+            <div class="mb-3">
+                <label for="last_name" class="form-label fw-bold">
+                    <i class="bi bi-person text-success"></i>
+                    نام خانوادگی
+                </label>
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
+            </div>
+        </div>
+    </div>
+    <!-- ردیف دوم: سن و جنسیت -->
+<div class="row mb-4">
+
+    <div class="col-6">
+        <div class="mb-3">
+            <label for="age" class="form-label fw-bold">
+                <i class="bi bi-calendar3 text-success"></i>
+                سن
+            </label>
+            {{ form.age }}
+            {{ form.age.errors }}
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="mb-3">
+            <label for="gender" class="form-label fw-bold">
+                <i class="bi bi-person-standing text-success"></i>
+                جنسیت
+            </label>
+            {{ form.gender }}
+            {{ form.gender.errors }}
+        </div>
+    </div>
+
+</div>
+
+<!-- ردیف سوم: قد و وزن فعلی -->
+<div class="row mb-4">
+
+    <div class="col-6">
+        <div class="mb-3">
+            <label for="height" class="form-label fw-bold">
+                <i class="bi bi-rulers text-success"></i>
+                قد (سانتی‌متر)
+            </label>
+            {{ form.height }}
+            {{ form.height.errors }}
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="mb-3">
+            <label for="weight" class="form-label fw-bold">
+                <i class="bi bi-speedometer2 text-success"></i>
+                وزن فعلی (کیلوگرم)
+            </label>
+            {{ form.weight }}
+            {{ form.weight.errors }}
+        </div>
+    </div>
+
+</div>
+
+<!-- ردیف چهارم: وزن هدف و هدف تغذیه‌ای -->
+<div class="row mb-4">
+    <div class="col-6">
+        <div class="mb-3">
+            <label for="target_weight" class="form-label fw-bold">
+                <i class="bi bi-bullseye text-success"></i>
+                وزن هدف (کیلوگرم)
+            </label>
+            {{ form.target_weight }}
+            {{ form.target_weight.errors }}
+
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="mb-3">
+            <label for="goal" class="form-label fw-bold">
+                <i class="bi bi-flag text-success"></i>
+                هدف
+            </label>
+            {{ form.goal }}
+            {{ form.goal.errors }}
+
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-6">
+        <div class="mb-3">
+            <label for="activity" class="form-label fw-bold">
+                <i class="bi bi-bullseye text-success"></i>
+               میزان فعالیت
+            </label>
+            {{ form.activity }}
+            {{ form.activity.errors }}
+        </div>
+    </div>
+</div>
+
+    <button type="submit" class="btn btn-success mt-5">
+        ثبت اطلاعات
+    </button>
+
+</div>
+</form>
+{% endblock %}

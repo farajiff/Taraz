@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>{% block title %}تراز{% endblock %}</title>
+</head>
+
+<body>
+
+    <!-- منوی کناری -->
+    <aside class="position-fixed end-0 p-3">
+
+        <div class="text-center mb-4">
+            <img src="{% static 'images/logo.png' %}"
+                 alt="لوگوی تراز"
+                 class="logo">
+
+            <h6>همراه سلامتی شما</h6>
+            <hr>
+        </div>
+
+        <nav>
+            <ul class="nav flex-column">
+
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-3" href="{% url 'dashboard' %}">
+                        <i class="bi bi-grid-fill"></i>
+                        داشبورد
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-3"  href="{% url 'profile' %}">
+                        <i class="bi bi-person-fill"></i>
+                        پروفایل
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-3" href="{% url 'logout' %}">
+                        <i class="bi bi-box-arrow-right"></i>
+                        خروج
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </aside>
+    <header class="dashboard-header">
+
+        <div class="d-flex justify-content-between align-items-center
+                    bg-white rounded-3 shadow-sm p-3">
+
+            <!-- نام کاربر -->
+            <div class="fw-bold text-dark">
+                <i class="bi bi-person-circle text-success fs-5"></i>
+                خوش آمدید، {{ user.get_full_name|default:user.username }}
+            </div>
+
+            <!-- تاریخ -->
+            <div class="text-secondary">
+                <i class="bi bi-calendar3 text-success"></i>
+                {{ today_date }}
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- محتوای اختصاصی هر صفحه -->
+    <main class="container-fluid dashboard-main">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+</body>
+</html>
+```

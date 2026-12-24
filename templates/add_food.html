@@ -1,0 +1,195 @@
+
+{% extends 'base.html' %}
+
+{% block title %}افزودن غذا | تراز{% endblock %}
+
+{% block content %}
+<form action="" method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="card shadow-sm rounded-4 p-4 mx-auto" style="max-width: 600px;">
+        <h4 class="fw-bold mb-3">
+            {% if is_edit %}
+                ویرایش غذا
+            {% else %}
+                افزودن غذا
+            {% endif %}
+        </h4>
+        <div class="row mb-0">
+            <div class="col-12">
+                <div class="mb-3">
+                    <label for="food_name" class="form-label fw-bold">
+                        <i class="bi bi-fork-knife fs-2 text-success"></i>
+                        نام غذا
+                    </label>
+
+                    <input type="text" class="form-control"
+                           id="food_name" name="food_name"
+                           value="{{ form.food_name.value|default:'' }}"
+                           placeholder="مثلاً نان سنگک">
+
+                    {{ form.food_name.errors }}
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-0">
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="food_unit" class="form-label fw-bold">
+                        <i class="bi bi-rulers fs-2 text-success"></i>
+                        واحد غذا
+                    </label>
+
+                    <select class="form-control" id="food_unit" name="food_unit">
+                        <option value="gram"
+                            {% if form.food_unit.value == 'gram' %}
+                                selected
+                            {% endif %}>
+                            گرم
+                        </option>
+
+                        <option value="number"
+                            {% if form.food_unit.value == 'number' %}
+                                selected
+                            {% endif %}>
+                            عدد
+                        </option>
+
+                        <option value="cup"
+                            {% if form.food_unit.value == 'cup' %}
+                                selected
+                            {% endif %}>
+                            پیمانه
+                        </option>
+
+                        <option value="glass"
+                            {% if form.food_unit.value == 'glass' %}
+                                selected
+                            {% endif %}>
+                            لیوان
+                        </option>
+
+                        <option value="tablespoon"
+                            {% if form.food_unit.value == 'tablespoon' %}
+                                selected
+                            {% endif %}>
+                            قاشق غذاخوری
+                        </option>
+
+                        <option value="teaspoon"
+                            {% if form.food_unit.value == 'teaspoon' %}
+                                selected
+                            {% endif %}>
+                            قاشق چای‌خوری
+                        </option>
+
+                    </select>
+
+                    {{ form.food_unit.errors }}
+                </div>
+            </div>
+
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="amount" class="form-label fw-bold">
+                        <i class="bi bi-calculator fs-2 text-success"></i>
+                        مقدار مصرف
+                    </label>
+
+                    <input type="number" step="any" class="form-control"
+                           id="amount" name="amount"
+                           value="{{ form.amount.value|default:'' }}"
+                           placeholder="یک عدد وارد کنید">
+
+                    {{ form.amount.errors }}
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-0">
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="calories" class="form-label fw-bold">
+                        <i class="bi bi-fire fs-2 text-danger"></i>
+                        کالری
+                    </label>
+
+                    <input type="number" step="any" class="form-control"
+                           id="calories" name="calories"
+                           value="{{ form.calories.value|default:'' }}"
+                           placeholder="یک عدد وارد کنید">
+
+                    {{ form.calories.errors }}
+                </div>
+            </div>
+
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="protein" class="form-label fw-bold">
+                        <i class="bi bi-egg-fried fs-3 text-success"></i>
+                        پروتئین
+                    </label>
+
+                    <input type="number" step="any" class="form-control"
+                           id="protein" name="protein"
+                           value="{{ form.protein.value|default:'' }}"
+                           placeholder="یک عدد وارد کنید">
+
+                    {{ form.protein.errors }}
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-0">
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="carbs" class="form-label fw-bold">
+                        <i class="bi bi-egg-fried fs-3 text-warning"></i>
+                        کربوهیدرات
+                    </label>
+
+                    <input type="number" step="any" class="form-control"
+                           id="carbs" name="carbs"
+                           value="{{ form.carbs.value|default:'' }}"
+                           placeholder="یک عدد وارد کنید">
+
+                    {{ form.carbs.errors }}
+                </div>
+            </div>
+
+            <div class="col-6">
+                <div class="mb-3">
+                    <label for="fat" class="form-label fw-bold">
+                        <i class="bi bi-droplet-half fs-3 text-primary"></i>
+                        چربی
+                    </label>
+
+                    <input type="number" step="any" class="form-control"
+                           id="fat" name="fat"
+                           value="{{ form.fat.value|default:'' }}"
+                           placeholder="یک عدد وارد کنید">
+
+                    {{ form.fat.errors }}
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-lg"></i>
+                    {% if is_edit %}
+                        ذخیره تغییرات
+                    {% else %}
+                        ثبت غذا
+                    {% endif %}
+            </button>
+
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                انصراف
+            </a>
+        </div>
+
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,89 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    direction: rtl;
+    background-color: #f5f2eb;
+    color: #333;
+}
+
+aside {
+    width: 190px;
+    background-color: #E6EBDD;
+    color: #2D5528;
+    border-left: 2px solid #176b55;
+    box-sizing: border-box;
+
+    position: fixed;
+    right: 0;
+    top: 0px;
+    bottom: 0;
+    padding: 20px;
+}
+aside li:hover {
+    background-color: #4E9F2E6;
+    border-radius: 6px;
+}
+aside .nav-link {
+    background-color: #DCE8D5;
+    color: #2D5528;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 12px;
+}
+aside .nav-link:hover {
+    background-color: #4E9F2E;
+    color:white;
+    border-radius: 6px;
+}
+aside .nav-link i {
+    font-size: 24px;
+}
+aside ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside li {
+    padding: 14px 10px;
+    border-bottom: 1px solid #ffffff30;
+    cursor: pointer;
+}
+.leave {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 5px;
+    margin-top: 0px;
+}
+.logo {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 5px;
+    margin-top: 0px;
+}
+/* هدر صفحات */
+.dashboard-header {
+    margin-right: 190px;
+    padding: 10px 20px 0;
+}
+
+/* محتوای اصلی صفحات */
+.dashboard-main {
+    margin-right: 190px !important;
+    padding: 20px !important;
+    width: auto;
+}
+.progress {
+    direction: ltr;
+}
+.meal-title-right {
+    width: 110px;
+    flex-shrink: 0;
+}
